@@ -29,9 +29,10 @@ public class SamuraiArmorWeapons
         }
     };
 
-    public SamuraiArmorWeapons(FMLJavaModLoadingContext context)
+    @SuppressWarnings("removal") // no-arg constructor + FMLJavaModLoadingContext.get() keep older Forge builds supported
+    public SamuraiArmorWeapons()
     {
-        IEventBus modEventBus = context.getModEventBus();
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
@@ -46,7 +47,7 @@ public class SamuraiArmorWeapons
         }
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
-        //context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        //ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

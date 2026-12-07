@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
 public class Modelsamurai_armor<T extends Entity> extends EntityModel<T> {
+        @SuppressWarnings("removal") // new ResourceLocation(...) keeps older Forge builds supported
         public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("samuraiarmorweapons", "modelsamurai_armor"), "main");
         public final ModelPart chestplate;
         public final ModelPart leggins;
