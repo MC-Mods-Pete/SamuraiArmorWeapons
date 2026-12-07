@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "SPS",
+    "I I"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:string" },
+    "P": { "item": "minecraft:iron_leggings" }
+  },
+  "result": {
+    "item": "samuraiarmorweapons:samurai_leggings",
+    "count": 1
+  }
+}

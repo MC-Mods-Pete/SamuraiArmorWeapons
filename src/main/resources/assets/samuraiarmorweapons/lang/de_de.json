@@ -1,3 +1,7 @@
 {
-  "itemGroup.samuraiarmorweapons": "Samurai Rüstung & Waffen"
+  "itemGroup.samuraiarmorweapons": "Samurai Rüstung & Waffen",
+  "item.samuraiarmorweapons.samurai_helmet": "Samuraihelm",
+  "item.samuraiarmorweapons.samurai_chestplate": "Samuraiharnisch",
+  "item.samuraiarmorweapons.samurai_leggings": "Samuraibeinschutz",
+  "item.samuraiarmorweapons.samurai_boots": "Samuraistiefel"
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "SHS",
+    "I I"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:string" },
+    "H": { "item": "minecraft:iron_helmet" }
+  },
+  "result": {
+    "item": "samuraiarmorweapons:samurai_helmet",
+    "count": 1
+  }
+}

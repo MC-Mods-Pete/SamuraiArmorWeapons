@@ -1,3 +1,7 @@
 {
-  "itemGroup.samuraiarmorweapons": "Samurai Armor & Weapons"
+  "itemGroup.samuraiarmorweapons": "Samurai Armor & Weapons",
+  "item.samuraiarmorweapons.samurai_helmet": "Samurai Helmet",
+  "item.samuraiarmorweapons.samurai_chestplate": "Samurai Chestplate",
+  "item.samuraiarmorweapons.samurai_leggings": "Samurai Leggings",
+  "item.samuraiarmorweapons.samurai_boots": "Samurai Boots"
 }

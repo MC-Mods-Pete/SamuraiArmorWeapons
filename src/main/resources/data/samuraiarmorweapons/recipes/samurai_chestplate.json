@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "S": { "item": "minecraft:string" },
+    "C": { "item": "minecraft:iron_chestplate" }
+  },
+  "result": {
+    "item": "samuraiarmorweapons:samurai_chestplate",
+    "count": 1
+  }
+}
