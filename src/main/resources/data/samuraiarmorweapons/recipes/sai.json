@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "weapons",
+  "pattern": [
+    "N I",
+    " I ",
+    "S N"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "N": { "item": "minecraft:iron_nugget" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "item": "samuraiarmorweapons:sai", "count": 1 }
+}

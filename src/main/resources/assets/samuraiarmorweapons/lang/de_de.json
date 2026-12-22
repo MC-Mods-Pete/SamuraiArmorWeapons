@@ -3,5 +3,14 @@
   "item.samuraiarmorweapons.samurai_helmet": "Samuraihelm",
   "item.samuraiarmorweapons.samurai_chestplate": "Samuraiharnisch",
   "item.samuraiarmorweapons.samurai_leggings": "Samuraibeinschutz",
-  "item.samuraiarmorweapons.samurai_boots": "Samuraistiefel"
+  "item.samuraiarmorweapons.samurai_boots": "Samuraistiefel",
+  "item.samuraiarmorweapons.katana": "Katana",
+  "item.samuraiarmorweapons.katana.tooltip": "Voll aufgeladene Treffer lassen das Ziel bluten",
+  "item.samuraiarmorweapons.sai": "Sai",
+  "item.samuraiarmorweapons.sai.tooltip": "Rechtsklick pariert einen Nahkampfangriff von vorn",
+  "item.samuraiarmorweapons.ninja_star": "Wurfstern",
+  "item.samuraiarmorweapons.ninja_star.tooltip": "Rechtsklick zum Werfen, verlangsamt das Ziel",
+  "effect.samuraiarmorweapons.bleeding": "Blutung",
+  "death.attack.samuraiarmorweapons.bleeding": "%1$s ist verblutet",
+  "death.attack.samuraiarmorweapons.bleeding.player": "%1$s ist im Kampf gegen %2$s verblutet"
 }

@@ -3,5 +3,14 @@
   "item.samuraiarmorweapons.samurai_helmet": "Samurai Helmet",
   "item.samuraiarmorweapons.samurai_chestplate": "Samurai Chestplate",
   "item.samuraiarmorweapons.samurai_leggings": "Samurai Leggings",
-  "item.samuraiarmorweapons.samurai_boots": "Samurai Boots"
+  "item.samuraiarmorweapons.samurai_boots": "Samurai Boots",
+  "item.samuraiarmorweapons.katana": "Katana",
+  "item.samuraiarmorweapons.katana.tooltip": "Fully charged hits make the target bleed",
+  "item.samuraiarmorweapons.sai": "Sai",
+  "item.samuraiarmorweapons.sai.tooltip": "Right-click to parry a melee attack from the front",
+  "item.samuraiarmorweapons.ninja_star": "Ninja Star",
+  "item.samuraiarmorweapons.ninja_star.tooltip": "Right-click to throw, slows the target",
+  "effect.samuraiarmorweapons.bleeding": "Bleeding",
+  "death.attack.samuraiarmorweapons.bleeding": "%1$s bled to death",
+  "death.attack.samuraiarmorweapons.bleeding.player": "%1$s bled to death whilst fighting %2$s"
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "weapons",
+  "pattern": [
+    " N ",
+    "NFN",
+    " N "
+  ],
+  "key": {
+    "N": { "item": "minecraft:iron_nugget" },
+    "F": { "item": "minecraft:flint" }
+  },
+  "result": { "item": "samuraiarmorweapons:ninja_star", "count": 4 }
+}

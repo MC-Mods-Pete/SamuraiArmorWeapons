@@ -11,6 +11,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.petemc.samuraiarmorweapons.effect.ModEffects;
+import net.petemc.samuraiarmorweapons.entity.ModEntities;
 import net.petemc.samuraiarmorweapons.items.ModItems;
 import org.slf4j.Logger;
 
@@ -38,6 +40,8 @@ public class SamuraiArmorWeapons
         modEventBus.addListener(this::commonSetup);
 
         ModItems.register(modEventBus);
+        ModEntities.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
