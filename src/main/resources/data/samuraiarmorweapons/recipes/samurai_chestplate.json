@@ -3,7 +3,7 @@
   "pattern": [
     "ISI",
     "ICI",
-    "III"
+    " S "
   ],
   "key": {
     "I": { "item": "minecraft:iron_ingot" },
