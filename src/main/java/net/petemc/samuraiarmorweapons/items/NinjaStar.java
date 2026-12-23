@@ -24,14 +24,16 @@ import java.util.List;
 /**
  * Ninja Star: stackable throwing weapon. Right-click throws one star instantly.
  *
- *   Damage   : ceil(2.5 velocity × 1.5 base) = 4 at close range, less further away
+ *   Damage   : ceil(speed × 1.8 base) = 5 (arrow formula, rounded up; speed starts at 2.5 → 4.5 → 5,
+ *              stays 5 up to about 25 blocks, then 4. Not 2.0: 2.5 × 2.0 is exactly 5.0, and the
+ *              throw inaccuracy or running forward would round it up to 6.)
  *   Effect   : Slowness I for 2 s
  *   Cooldown : 10 ticks (also the target's invulnerability time, faster throws would be wasted)
  *   Stack    : 16
  */
 public class NinjaStar extends Item {
     public static final float VELOCITY = 2.5F;
-    public static final double BASE_DAMAGE = 1.5D;
+    public static final double BASE_DAMAGE = 1.8D;
     public static final int COOLDOWN = 10;
 
     public NinjaStar() {
