@@ -1,6 +1,8 @@
 package net.petemc.samuraiarmorweapons.entity;
 
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -50,11 +52,20 @@ public class NinjaStarEntity extends AbstractArrow implements ItemSupplier {
         return new ItemStack(ModItems.NINJA_STAR.get());
     }
 
+    /** Metal sound when the star sticks in a block (instead of the arrow sound). */
+    @Override
+    protected @NotNull SoundEvent getDefaultHitGroundSoundEvent() {
+        return SoundEvents.TRIDENT_HIT_GROUND;
+    }
+
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
         // AbstractArrow counts every hit as a stuck arrow and renders vanilla arrows in the target's body
         int arrows = result.getEntity() instanceof LivingEntity living ? living.getArrowCount() : -1;
+        // AbstractArrow plays its single hit sound for entity hits too: use a metal stab sound there
+        this.setSoundEvent(SoundEvents.TRIDENT_HIT);
         super.onHitEntity(result);
+        this.setSoundEvent(this.getDefaultHitGroundSoundEvent());
         if (arrows >= 0 && !this.level.isClientSide()) {
             ((LivingEntity) result.getEntity()).setArrowCount(arrows);
         }
