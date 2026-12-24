@@ -24,7 +24,7 @@ public final class WeaponAbilities {
 
     /** Called before vanilla handles a player's melee attack. Same condition as Player.attack. */
     public static void captureAttack(Player player) {
-        if (player.level.isClientSide()) {
+        if (player.level().isClientSide()) {
             return;
         }
         ATTACKS.put(player, new AttackState(player.tickCount, player.getAttackStrengthScale(0.5F) > 0.9F));

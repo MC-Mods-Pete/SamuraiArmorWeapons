@@ -13,7 +13,6 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<NinjaStarEntity>> NINJA_STAR = ENTITIES.register("ninja_star",
             () -> EntityType.Builder.<NinjaStarEntity>of(NinjaStarEntity::new, MobCategory.MISC)
-                    .setCustomClientFactory(NinjaStarEntity::new)
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(20)   // same as vanilla arrows

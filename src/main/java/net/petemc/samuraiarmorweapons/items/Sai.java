@@ -11,7 +11,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
-import net.petemc.samuraiarmorweapons.SamuraiArmorWeapons;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,7 +45,7 @@ public class Sai extends SwordItem {
         },
         1,      // attackDamageModifier → total = 1 + 3 + 1 = 5.0 damage
         -2.0F,  // attackSpeedModifier  → final = 4.0 - 2.0 = 2.0
-        new Item.Properties().tab(SamuraiArmorWeapons.TAB).stacksTo(1));
+        new Item.Properties().stacksTo(1));
     }
 
     @Override

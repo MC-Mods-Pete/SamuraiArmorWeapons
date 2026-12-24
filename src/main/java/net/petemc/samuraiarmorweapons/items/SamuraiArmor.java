@@ -17,8 +17,8 @@ import org.jetbrains.annotations.NotNull;
 public abstract class SamuraiArmor extends ArmorItem {
     private static final String ARMOR_TEXTURE = SamuraiArmorWeapons.MOD_ID + ":textures/entities/samurai_armor.png";
 
-    public SamuraiArmor(EquipmentSlot slot, Properties properties) {
-        super(ModArmorMaterials.SAMURAI, slot, properties);
+    public SamuraiArmor(ArmorItem.Type type, Properties properties) {
+        super(ModArmorMaterials.SAMURAI, type, properties);
     }
 
     // Only called on the client (Forge skips it on dedicated servers), so the client classes
@@ -40,25 +40,25 @@ public abstract class SamuraiArmor extends ArmorItem {
 
     public static class Helmet extends SamuraiArmor {
         public Helmet() {
-            super(EquipmentSlot.HEAD, new Item.Properties().tab(SamuraiArmorWeapons.TAB));
+            super(ArmorItem.Type.HELMET, new Item.Properties());
         }
     }
 
     public static class Chestplate extends SamuraiArmor {
         public Chestplate() {
-            super(EquipmentSlot.CHEST, new Item.Properties().tab(SamuraiArmorWeapons.TAB));
+            super(ArmorItem.Type.CHESTPLATE, new Item.Properties());
         }
     }
 
     public static class Leggings extends SamuraiArmor {
         public Leggings() {
-            super(EquipmentSlot.LEGS, new Item.Properties().tab(SamuraiArmorWeapons.TAB));
+            super(ArmorItem.Type.LEGGINGS, new Item.Properties());
         }
     }
 
     public static class Boots extends SamuraiArmor {
         public Boots() {
-            super(EquipmentSlot.FEET, new Item.Properties().tab(SamuraiArmorWeapons.TAB));
+            super(ArmorItem.Type.BOOTS, new Item.Properties());
         }
     }
 }

@@ -1,7 +1,7 @@
 package net.petemc.samuraiarmorweapons.items;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -36,9 +36,8 @@ public class Katana extends SwordItem {
     public static final int BLEEDING_DURATION = 70;
 
     /** Entities without blood: data/samuraiarmorweapons/tags/entity_types/no_bleeding.json */
-    @SuppressWarnings("removal") // new ResourceLocation(...) keeps older Forge builds supported
     public static final TagKey<EntityType<?>> NO_BLEEDING =
-            TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation(SamuraiArmorWeapons.MOD_ID, "no_bleeding"));
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(SamuraiArmorWeapons.MOD_ID, "no_bleeding"));
 
     public Katana() {
         super(new Tier() {
@@ -51,12 +50,12 @@ public class Katana extends SwordItem {
         },
         1,      // attackDamageModifier → total = 1 + 5 + 1 = 7.0 damage
         -2.2F,  // attackSpeedModifier  → final = 4.0 - 2.2 = 1.8
-        new Item.Properties().tab(SamuraiArmorWeapons.TAB).stacksTo(1));
+        new Item.Properties().stacksTo(1));
     }
 
     @Override
     public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-        if (!attacker.level.isClientSide() && attacker instanceof Player player
+        if (!attacker.level().isClientSide() && attacker instanceof Player player
                 && WeaponAbilities.wasFullyCharged(player) && !target.getType().is(NO_BLEEDING) && target.isAlive()) {
             target.addEffect(new MobEffectInstance(ModEffects.BLEEDING.get(), BLEEDING_DURATION, 0), player);
         }

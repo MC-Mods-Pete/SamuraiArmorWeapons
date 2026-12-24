@@ -13,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.petemc.samuraiarmorweapons.SamuraiArmorWeapons;
 import net.petemc.samuraiarmorweapons.entity.ModEntities;
 import net.petemc.samuraiarmorweapons.entity.NinjaStarEntity;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +36,7 @@ public class NinjaStar extends Item {
     public static final int COOLDOWN = 10;
 
     public NinjaStar() {
-        super(new Item.Properties().tab(SamuraiArmorWeapons.TAB).stacksTo(16));
+        super(new Item.Properties().stacksTo(16));
     }
 
     @Override

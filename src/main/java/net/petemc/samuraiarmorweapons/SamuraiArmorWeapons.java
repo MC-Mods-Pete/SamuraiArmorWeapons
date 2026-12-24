@@ -1,6 +1,8 @@
 package net.petemc.samuraiarmorweapons;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -11,6 +13,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 import net.petemc.samuraiarmorweapons.effect.ModEffects;
 import net.petemc.samuraiarmorweapons.entity.ModEntities;
 import net.petemc.samuraiarmorweapons.items.ModItems;
@@ -24,21 +28,32 @@ public class SamuraiArmorWeapons
     public static final String NAME = "Samurai Armor and Weapons";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final CreativeModeTab TAB = new CreativeModeTab(MOD_ID) {
-        @Override
-        public ItemStack makeIcon() {
-            return new ItemStack(ModItems.SAMURAI_HELMET.get());
-        }
-    };
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
-    @SuppressWarnings("removal") // no-arg constructor + FMLJavaModLoadingContext.get() keep older Forge builds supported
-    public SamuraiArmorWeapons()
+    public static final RegistryObject<CreativeModeTab> TAB = CREATIVE_MODE_TABS.register(MOD_ID,
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup." + MOD_ID))
+                    .icon(() -> new ItemStack(ModItems.SAMURAI_HELMET.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.SAMURAI_HELMET.get());
+                        output.accept(ModItems.SAMURAI_CHESTPLATE.get());
+                        output.accept(ModItems.SAMURAI_LEGGINGS.get());
+                        output.accept(ModItems.SAMURAI_BOOTS.get());
+                        output.accept(ModItems.KATANA.get());
+                        output.accept(ModItems.SAI.get());
+                        output.accept(ModItems.NINJA_STAR.get());
+                    })
+                    .build());
+
+    public SamuraiArmorWeapons(FMLJavaModLoadingContext context)
     {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        IEventBus modEventBus = context.getModEventBus();
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        CREATIVE_MODE_TABS.register(modEventBus);
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModEffects.register(modEventBus);

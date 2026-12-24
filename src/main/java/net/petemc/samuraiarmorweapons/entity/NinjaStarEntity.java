@@ -1,6 +1,5 @@
 package net.petemc.samuraiarmorweapons.entity;
 
-import net.minecraft.network.protocol.Packet;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -12,8 +11,6 @@ import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
 import net.petemc.samuraiarmorweapons.items.ModItems;
 import org.jetbrains.annotations.NotNull;
 
@@ -24,21 +21,12 @@ import org.jetbrains.annotations.NotNull;
 public class NinjaStarEntity extends AbstractArrow implements ItemSupplier {
     public static final int SLOWNESS_TICKS = 40;
 
-    public NinjaStarEntity(PlayMessages.SpawnEntity packet, Level level) {
-        super(ModEntities.NINJA_STAR.get(), level);
-    }
-
     public NinjaStarEntity(EntityType<? extends NinjaStarEntity> type, Level level) {
         super(type, level);
     }
 
     public NinjaStarEntity(EntityType<? extends NinjaStarEntity> type, LivingEntity shooter, Level level) {
         super(type, shooter, level);
-    }
-
-    @Override
-    public @NotNull Packet<?> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 
     @Override
@@ -66,7 +54,7 @@ public class NinjaStarEntity extends AbstractArrow implements ItemSupplier {
         this.setSoundEvent(SoundEvents.TRIDENT_HIT);
         super.onHitEntity(result);
         this.setSoundEvent(this.getDefaultHitGroundSoundEvent());
-        if (arrows >= 0 && !this.level.isClientSide()) {
+        if (arrows >= 0 && !this.level().isClientSide()) {
             ((LivingEntity) result.getEntity()).setArrowCount(arrows);
         }
     }

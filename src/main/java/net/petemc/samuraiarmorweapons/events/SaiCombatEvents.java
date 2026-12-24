@@ -2,6 +2,7 @@ package net.petemc.samuraiarmorweapons.events;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -34,7 +35,7 @@ public class SaiCombatEvents {
     @SubscribeEvent
     public static void onLivingAttack(LivingAttackEvent event) {
         LivingEntity defender = event.getEntity();
-        if (defender.level.isClientSide() || !defender.isUsingItem()) return;
+        if (defender.level().isClientSide() || !defender.isUsingItem()) return;
 
         ItemStack sai = defender.getUseItem();
         if (!(sai.getItem() instanceof Sai saiItem)) return;
@@ -43,7 +44,7 @@ public class SaiCombatEvents {
         DamageSource source = event.getSource();
         Entity direct = source.getDirectEntity();
         if (!(direct instanceof LivingEntity attacker) || direct != source.getEntity()
-                || source.isProjectile() || source.isExplosion()) return;
+                || source.is(DamageTypeTags.IS_PROJECTILE) || source.is(DamageTypeTags.IS_EXPLOSION)) return;
 
         // Only from the front (same 180° arc as a shield)
         Vec3 toAttacker = attacker.position().subtract(defender.position()).multiply(1.0D, 0.0D, 1.0D);
@@ -56,7 +57,7 @@ public class SaiCombatEvents {
         attacker.hurtMarked = true; // send the push to player clients
         attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 1), defender);
 
-        defender.level.playSound(null, defender.getX(), defender.getY(), defender.getZ(),
+        defender.level().playSound(null, defender.getX(), defender.getY(), defender.getZ(),
                 SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.4F, 1.8F);
 
         sai.hurtAndBreak(1, defender, e -> e.broadcastBreakEvent(e.getUsedItemHand()));
