@@ -1,0 +1,12 @@
+Samurai Armor and Weapons Changelog
+===================================
+
+1.0.0-Forge-mc1.19.2
+--------------------
+New
+ - First release
+ - Samurai armor (helmet, chestplate, leggings, boots) with its own 3D model, better protection than iron armor
+ - Katana: fully charged hits make the target bleed for 3 seconds, ignoring armor. Skeletons and golems do not bleed
+ - Sai: right-click at the right moment to parry a melee attack from the front and push the attacker back
+ - Ninja Star: throwable, slows the target. Stars that miss can be picked up again
+ - All items are made in the crafting table
