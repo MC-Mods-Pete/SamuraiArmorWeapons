@@ -64,9 +64,6 @@ public class SamuraiArmorWeapons
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
             //MinecraftForge.EVENT_BUS.register(new ClientRenderEvents());
         }
-
-        // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
-        //ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)
